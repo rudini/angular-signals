@@ -23,8 +23,8 @@ const people: Person[] = [
         <option value="all">(all)</option>
         <option value="hired">hired</option>
         <option value="fired">fired</option>
-      </select> </label
-    ><button (click)="reset()">Reset</button>
+      </select>
+    </label><button (click)="reset()">Reset</button>
     @for(person of visiblePeople; track person.id) {
     <li>{{ person.name }} ({{ person.status }})</li>
     }
@@ -32,5 +32,25 @@ const people: Person[] = [
   `,
 })
 export class AppComponent {
+
   title = 'declarative-angular';
+
+  visiblePeople: Person[] = people;
+  statusFilter: StatusFilter = 'all';
+  count = this.visiblePeople.length;
+
+  updateStatusFilter($event: Event) {
+    const select = $event.target as HTMLSelectElement;
+    this.statusFilter = select.value as StatusFilter;
+    this.visiblePeople = people.filter(person => person.status === this.statusFilter || this.statusFilter === 'all');
+    this.count = this.visiblePeople.length;
+    console.log(this.visiblePeople);
+  }
+
+  reset() {
+    this.statusFilter = 'all';
+    this.visiblePeople = people;
+    this.count = this.visiblePeople.length;
+    console.log(this.visiblePeople);
+  }
 }
