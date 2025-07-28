@@ -13,7 +13,6 @@ const people: Person[] = [
 
 @Component({
     selector: 'app-root',
-    imports: [RouterOutlet],
     template: `
     <h1>Hello Angular</h1>
     <p>See our people:</p>
