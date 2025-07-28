@@ -12,10 +12,9 @@ const people: Person[] = [
 ];
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet],
-  template: `
+    selector: 'app-root',
+    imports: [RouterOutlet],
+    template: `
     <h1>Hello Angular</h1>
     <p>See our people:</p>
     <label>
@@ -29,7 +28,7 @@ const people: Person[] = [
     <li>{{ person.name }} ({{ person.status }})</li>
     }
     <p>{{ count() }}: selected</p>
-  `,
+  `
 })
 export class AppComponent {
 
